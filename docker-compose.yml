@@ -1,0 +1,17 @@
+services:
+  hwid-watchdog:
+    build: .
+    container_name: hwid-ban-watchdog
+    restart: always
+    environment:
+      - REMNAWAVE_URL=http://remnawave:3000
+      - REMNAWAVE_TOKEN=введи апи
+      - CHECK_INTERVAL=60
+    volumes:
+      - ./banned_hwids.txt:/app/banned_hwids.txt
+    networks:
+      - remnawave-network
+
+networks:
+  remnawave-network:
+    external: true
